@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Siddharth Chakraborty — Senior Software Engineer</title>
+    <title>Siddharth Chakraborty — Senior Software Developer</title>
     <meta
       name="description"
-      content="Senior Software Engineer at CrelioHealth. Real-time data pipelines, audit systems, healthcare integrations, and agentic AI tooling."
+      content="Senior Software Developer at CrelioHealth. CDC pipelines into Elasticsearch and TimescaleDB, US healthcare claims, national health integrations, and agentic AI tooling."
     />
     <meta name="theme-color" content="#0b0e14" />
     <link rel="canonical" href="https://techside.in/" />
@@ -15,11 +15,11 @@
     <meta property="og:url" content="https://techside.in/" />
     <meta
       property="og:title"
-      content="Siddharth Chakraborty — Senior Software Engineer"
+      content="Siddharth Chakraborty — Senior Software Developer"
     />
     <meta
       property="og:description"
-      content="Real-time data pipelines, audit systems, healthcare integrations, and agentic AI tooling."
+      content="CDC pipelines into search and analytics, US healthcare claims, national health integrations, and agentic AI tooling."
     />
     <meta name="twitter:card" content="summary" />
 
@@ -51,6 +51,7 @@
           <span class="brand-name">Siddharth Chakraborty</span>
         </a>
         <nav aria-label="Sections">
+          <a href="#pipeline" data-nav-link>Pipeline</a>
           <a href="#projects" data-nav-link>Projects</a>
           <a href="#experience" data-nav-link>Experience</a>
           <a href="#skills" data-nav-link>Skills</a>
@@ -66,17 +67,17 @@
           Open to senior backend &amp; platform roles
         </p>
         <p class="role reveal delay-1">
-          Senior Software Engineer · Team Mentor · CrelioHealth
+          Senior Software Developer · Team Mentor · CrelioHealth
         </p>
         <h1 class="reveal delay-2">
           From one Django app to a real-time data platform — I build the
           infrastructure other engineers build on.
         </h1>
         <p class="lede reveal delay-3">
-          Five years from backend specialist to full-stack ownership: Django
-          &amp; React product work, change-data-capture pipelines into
-          Elasticsearch, national health integrations, and open-source agent
-          tooling.
+          Nearly six years building Python backends for healthcare SaaS:
+          change-data-capture pipelines into Elasticsearch and TimescaleDB,
+          US claims and national health integrations, and agentic AI on the
+          side.
         </p>
         <div class="actions reveal delay-4">
           <a
@@ -88,28 +89,78 @@
           >
           <a class="btn ghost" href="#projects">See projects</a>
           <a class="btn ghost" href="siddharth-chakraborty-resume.pdf" download
-            >Download résumé</a
+            >Résumé · Backend</a
+          >
+          <a
+            class="btn ghost"
+            href="siddharth-chakraborty-resume-fullstack.pdf"
+            download
+            >Résumé · Full-stack</a
           >
         </div>
 
         <dl class="ledger reveal delay-4" aria-label="Career highlights">
           <div class="ledger-row">
+            <dt>latency.p95</dt>
+            <dd>
+              <span class="diff-del">~300 ms</span> →
+              <span class="diff-add">~60 ms</span> dashboard APIs, moved onto
+              TimescaleDB
+            </dd>
+          </div>
+          <div class="ledger-row">
+            <dt>search.scale</dt>
+            <dd>
+              <span class="diff-add">52M+</span> users searchable via CDC, ~5K
+              events/min at peak
+            </dd>
+          </div>
+          <div class="ledger-row">
             <dt>cost.infra</dt>
-            <dd><span class="diff-add">4×</span> reduction migrating dev infra off AWS</dd>
+            <dd>
+              <span class="diff-add">4×</span> cheaper dev infra — AWS to OVH
+              bare metal
+            </dd>
           </div>
           <div class="ledger-row">
-            <dt>coverage.tests</dt>
-            <dd><span class="diff-add">60%</span> → <span class="diff-add">82%</span> unit test coverage at GlobalLogic</dd>
-          </div>
-          <div class="ledger-row">
-            <dt>pipeline.cdc</dt>
-            <dd>MySQL binlog → <span class="diff-add">Debezium</span> / Redpanda → Elasticsearch, real-time</dd>
-          </div>
-          <div class="ledger-row">
-            <dt>tenure.role</dt>
-            <dd><span class="diff-add">5+ yrs</span> shipping production healthcare software</dd>
+            <dt>team.mentor</dt>
+            <dd>
+              <span class="diff-add">2</span> engineers mentored through design
+              and code reviews
+            </dd>
           </div>
         </dl>
+      </section>
+
+      <section id="pipeline" class="section">
+        <div class="section-head reveal-on-scroll">
+          <p class="mono-tag">// pipeline.live</p>
+          <h2>The pipeline I run</h2>
+          <p>
+            Change-data-capture from MySQL into search and analytics. Pick a
+            stage to see what it does.
+          </p>
+        </div>
+
+        <div class="reveal-on-scroll">
+          <div class="pl-stage" data-pipeline>
+            <canvas class="pl-canvas" aria-hidden="true"></canvas>
+            <div class="pl-labels" aria-hidden="true"></div>
+          </div>
+
+          <ol class="pl-legend" aria-label="Pipeline stages">
+            <li><button class="pl-btn" type="button" data-stage="mysql" aria-pressed="false">MySQL</button></li>
+            <li data-sep="→"><button class="pl-btn" type="button" data-stage="debezium" aria-pressed="false">Debezium</button></li>
+            <li data-sep="→"><button class="pl-btn" type="button" data-stage="redpanda" aria-pressed="false">Redpanda</button></li>
+            <li data-sep="→"><button class="pl-btn" type="button" data-stage="elastic" aria-pressed="false">Elasticsearch</button></li>
+            <li data-sep="+"><button class="pl-btn" type="button" data-stage="timescale" aria-pressed="false">TimescaleDB</button></li>
+          </ol>
+          <p class="pl-detail" data-pipeline-detail aria-live="polite">
+            Row changes in MySQL become events, flow through a Kafka-compatible
+            log, and land in Elasticsearch for search and TimescaleDB for
+            analytics — in real time, with no application code changes.
+          </p>
+        </div>
       </section>
 
       <section id="projects" class="section">
@@ -125,48 +176,84 @@
         <article class="project project-signature reveal-on-scroll">
           <div class="project-meta">
             <span class="eyebrow">CrelioHealth · Production</span>
-            <h3>System-wide search &amp; audit trail</h3>
+            <h3>Real-time search &amp; analytics platform</h3>
             <p class="stack">
-              Debezium · Redpanda · Elasticsearch · MySQL · Django · React
+              Debezium · Redpanda · Elasticsearch · TimescaleDB · MySQL ·
+              Django · AWS
             </p>
           </div>
           <div class="project-body">
             <p>
-              Led two core platform capabilities on a Laboratory Information
-              Management System used across complex clinical workflows: a
-              real-time search service and a change-tracking system that
-              records what happened, when, and who did it.
+              A change-data-capture backbone for a Laboratory Information
+              Management System. Every change to users, billing, and reports
+              streams out of MySQL once and feeds search, audit history, and
+              dashboards.
             </p>
 
-            <div class="diff-card" role="img" aria-label="Diff-style summary of the audit trail change log">
+            <div class="diff-card" role="img" aria-label="Diff-style summary of the CDC search and analytics platform">
               <div class="diff-head">
-                <span>audit_trail.diff</span>
-                <span class="diff-head-meta">LIMS · patient records, reports, config</span>
+                <span>platform.diff</span>
+                <span class="diff-head-meta">LIMS · users, billing, reports</span>
               </div>
               <ul class="diff-body">
-                <li class="line add"><span class="ln">+</span> capture MySQL binlog events via Debezium connector</li>
-                <li class="line add"><span class="ln">+</span> stream change events through Redpanda topics</li>
-                <li class="line add"><span class="ln">+</span> ingest into Elasticsearch with diff-aware pipelines</li>
-                <li class="line add"><span class="ln">+</span> expose searchable, per-record change history</li>
-                <li class="line del"><span class="ln">−</span> manual, log-scraped audit queries</li>
+                <li class="line add"><span class="ln">+</span> capture MySQL binlog via Debezium → Redpanda (~5K events/min peak)</li>
+                <li class="line add"><span class="ln">+</span> merge user, billing &amp; report changes into Elasticsearch — 52M+ users</li>
+                <li class="line add"><span class="ln">+</span> stream reports into TimescaleDB: 3 hypertables, 16 continuous aggregates</li>
+                <li class="line add"><span class="ln">+</span> backfill 5 years; run on AWS with replication and backups</li>
+                <li class="line del"><span class="ln">−</span> dashboard aggregations on Elasticsearch at ~300 ms p95</li>
               </ul>
             </div>
 
             <ul class="detail-list">
               <li>
-                <strong>ABDM integration</strong> — Ayushman Bharat Digital
-                Mission APIs wired into LIMS for national digital-health
-                compliance
+                <strong>Dashboards ~5× faster</strong> — API p95 down from
+                ~300 ms to <span class="diff-add">~60 ms</span> after moving
+                aggregations to TimescaleDB
+              </li>
+              <li>
+                <strong>Audit trail</strong> — system-wide change tracking on
+                Elasticsearch with diff checks, plus a React diff viewer and
+                filterable history for patient data, reports, and config
+              </li>
+              <li>
+                <strong>Infra cost cut</strong> — moved dev Web Services,
+                MySQL, Redis, Elasticsearch, and CDC from AWS to OVH bare
+                metal — <span class="diff-add">~4× cost reduction</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal-on-scroll">
+          <div class="project-meta">
+            <span class="eyebrow">CrelioHealth · Production</span>
+            <h3>Healthcare integrations</h3>
+            <p class="stack">
+              Django · DRF · React · EDI X12 835 / 999 · ABDM / ABHA
+            </p>
+          </div>
+          <div class="project-body">
+            <p>
+              The plumbing between a lab system and the outside healthcare
+              world: US insurance claims, India's national digital-health
+              network, and logistics.
+            </p>
+            <ul class="detail-list">
+              <li>
+                <strong>US claims management</strong> — submission and
+                resubmission through a clearinghouse, response polling, and
+                <code>X12 835</code> parsing to derive claim status and
+                patient-payable amounts (~500 claims/month)
+              </li>
+              <li>
+                <strong>ABDM integration</strong> — facility onboarding end to
+                end (DRF APIs + multi-step React flow) so labs can share
+                reports to ABHA, live across
+                <span class="diff-add">63 labs</span>
               </li>
               <li>
                 <strong>UPS logistics automation</strong> — shipment creation
                 through label generation for at-home diagnostic kits
-              </li>
-              <li>
-                <strong>Infra cost cut</strong> — moved dev Web Services,
-                MySQL, Redis, and Elasticsearch from AWS to E2E —
-                <span class="diff-add">~4× cost reduction</span> without
-                losing reliability
               </li>
             </ul>
           </div>
@@ -208,6 +295,38 @@
                 target="_blank"
                 rel="noreferrer"
                 >Open the app <span aria-hidden="true">↗</span></a
+              >
+              <a
+                class="text-link"
+                href="https://github.com/SiddharthChakraborty1/job-agent"
+                target="_blank"
+                rel="noreferrer"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal-on-scroll">
+          <div class="project-meta">
+            <span class="eyebrow">Personal · Learning</span>
+            <h3>Pattern Atlas</h3>
+            <p class="stack">React · TypeScript · three.js · Vite</p>
+          </div>
+          <div class="project-body">
+            <p>
+              DSA organised by algorithm, data structure, and question instead
+              of by problem list. A 3D constellation maps every pattern across
+              five learning phases, and each pattern opens into worked
+              examples and practice with saved progress.
+            </p>
+            <div class="project-links">
+              <a
+                class="text-link"
+                href="https://github.com/SiddharthChakraborty1/job-agent/tree/main/dsa"
+                target="_blank"
+                rel="noreferrer"
+                >Source <span aria-hidden="true">↗</span></a
               >
             </div>
           </div>
@@ -265,8 +384,17 @@
 
         <article class="project reveal-on-scroll">
           <div class="project-meta">
-            <span class="eyebrow">Personal · Agents</span>
-            <h3>Career Alter Ego</h3>
+            <span class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>Personal · Live
+            </span>
+            <h3>
+              <a
+                href="https://huggingface.co/spaces/SiddharthChakraborty1/resume-chatbot"
+                target="_blank"
+                rel="noreferrer"
+                >Career Alter Ego</a
+              >
+            </h3>
             <p class="stack">
               OpenAI Agents SDK · Gradio · Hugging Face Spaces
             </p>
@@ -278,6 +406,15 @@
               against the resume so answers stay grounded; when the agent
               can't answer, it notifies me so I can follow up myself.
             </p>
+            <div class="project-links">
+              <a
+                class="text-link"
+                href="https://huggingface.co/spaces/SiddharthChakraborty1/resume-chatbot"
+                target="_blank"
+                rel="noreferrer"
+                >Try it <span aria-hidden="true">↗</span></a
+              >
+            </div>
           </div>
         </article>
       </section>
@@ -294,16 +431,43 @@
           <div class="job-content">
             <div class="job-head">
               <div>
-                <h3>Senior Software Engineer &amp; Team Mentor</h3>
-                <p class="org">CrelioHealth</p>
+                <h3>CrelioHealth</h3>
+                <p class="org">Three roles, Junior to Senior</p>
               </div>
               <p class="when">Jun 2022 – Present</p>
             </div>
-            <p>
-              Feature development in Django &amp; React, product scoping,
-              and third-party requirement gathering—plus mentoring engineers
-              on the team.
-            </p>
+            <ol class="ladder">
+              <li>
+                <div class="ladder-role">
+                  <span>Senior Software Developer</span>
+                  <span class="when">Aug 2026 – Present</span>
+                </div>
+                <p>
+                  TimescaleDB analytics on the CDC stream (p95 ~300 → ~60 ms)
+                  and the AWS → OVH migration that cut dev infra cost 4×.
+                </p>
+              </li>
+              <li>
+                <div class="ladder-role">
+                  <span>Software Developer · Team Mentor from Jan 2026</span>
+                  <span class="when">Feb 2025 – Aug 2026</span>
+                </div>
+                <p>
+                  CDC search across 52M+ users, the US claims module, and
+                  mentoring two engineers through design and code reviews.
+                </p>
+              </li>
+              <li>
+                <div class="ladder-role">
+                  <span>Junior Software Developer</span>
+                  <span class="when">Jun 2022 – Feb 2025</span>
+                </div>
+                <p>
+                  System-wide audit trail on Elasticsearch and ABDM facility
+                  onboarding for 63 labs.
+                </p>
+              </li>
+            </ol>
           </div>
         </div>
 
@@ -313,14 +477,15 @@
             <div class="job-head">
               <div>
                 <h3>Associate Software Engineer</h3>
-                <p class="org">GlobalLogic</p>
+                <p class="org">GlobalLogic · promoted from Trainee</p>
               </div>
               <p class="when">Mar 2021 – May 2022</p>
             </div>
             <p>
-              Django backend on a healthcare microservices product:
-              configurable qualifying-life-event flows per tenant, and unit
-              test coverage raised from 60% to 82%.
+              Django microservices on a healthcare benefits platform:
+              configurable, tenant-specific qualifying-life-event logic in
+              place of hardcoded rules, and unit test coverage raised from 60%
+              to 82%.
             </p>
           </div>
         </div>
@@ -335,7 +500,7 @@
               </div>
               <p class="when">Aug 2016 – Sep 2020</p>
             </div>
-            <p>CGPA 8.39.</p>
+            <p>CGPA 8.39 · Graduated with Honors.</p>
           </div>
         </div>
       </section>
@@ -349,46 +514,73 @@
 
         <div class="skill-groups reveal-on-scroll">
           <div class="skill-group">
-            <h3>Backend &amp; languages</h3>
+            <h3>Languages</h3>
             <ul class="chips">
               <li>Python</li>
+              <li>SQL</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Backend &amp; APIs</h3>
+            <ul class="chips">
               <li>Django</li>
               <li>DRF</li>
               <li>FastAPI</li>
               <li>Flask</li>
+              <li>REST APIs</li>
+              <li>Microservices</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Streaming &amp; data</h3>
+            <ul class="chips">
+              <li>Debezium</li>
+              <li>Redpanda / Kafka</li>
+              <li>CDC</li>
+              <li>Elasticsearch</li>
+              <li>TimescaleDB</li>
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>Redis</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>AI / LLM</h3>
+            <ul class="chips">
+              <li>Agentic AI</li>
+              <li>RAG</li>
+              <li>OpenAI Agents SDK</li>
+              <li>LangGraph</li>
+              <li>CrewAI</li>
+              <li>Gradio</li>
+              <li>Hugging Face</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Cloud &amp; DevOps</h3>
+            <ul class="chips">
+              <li>AWS (EC2, ECS, ECR, S3)</li>
+              <li>Docker</li>
+              <li>CI/CD</li>
+              <li>Git</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Healthcare</h3>
+            <ul class="chips">
+              <li>EDI X12 835 / 999</li>
+              <li>Claims processing</li>
+              <li>ABDM / ABHA</li>
             </ul>
           </div>
           <div class="skill-group">
             <h3>Frontend</h3>
             <ul class="chips">
               <li>React</li>
-              <li>TypeScript</li>
-              <li>JavaScript</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Data &amp; search</h3>
-            <ul class="chips">
-              <li>Elasticsearch</li>
-              <li>MySQL</li>
-              <li>SQL</li>
-              <li>Debezium</li>
-              <li>Redpanda</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Agentic AI</h3>
-            <ul class="chips">
-              <li>OpenAI Agents SDK</li>
-              <li>CrewAI</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Infra &amp; tooling</h3>
-            <ul class="chips">
-              <li>AWS</li>
-              <li>Docker</li>
-              <li>Git</li>
+              <li>Redux</li>
+              <li>three.js</li>
             </ul>
           </div>
         </div>
@@ -463,16 +655,18 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Siddharth Chakraborty",
-        "jobTitle": "Senior Software Engineer",
+        "jobTitle": "Senior Software Developer",
         "url": "https://techside.in/",
         "email": "mailto:siddharth.chakraborty06@gmail.com",
         "worksFor": { "@type": "Organization", "name": "CrelioHealth" },
         "sameAs": [
           "https://github.com/SiddharthChakraborty1",
-          "https://www.linkedin.com/in/siddharth-chakraborty-823b19159"
+          "https://www.linkedin.com/in/siddharth-chakraborty-823b19159",
+          "https://huggingface.co/spaces/SiddharthChakraborty1/resume-chatbot"
         ]
       }
     </script>
     <script src="main.js" defer></script>
+    <script type="module" src="pipeline.js"></script>
   </body>
 </html>

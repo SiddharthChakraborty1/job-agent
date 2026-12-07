@@ -897,6 +897,184 @@ footer p {
   color: var(--accent);
 }
 
+.diff-del {
+  color: var(--diff-del);
+  font-weight: 600;
+}
+
+/* Pipeline (three.js) */
+.pl-stage {
+  position: relative;
+  height: 340px;
+  margin: 0 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 45%, var(--surface-3), transparent 70%),
+    var(--surface-1);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.pl-stage.is-unavailable {
+  display: none;
+}
+
+.pl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pl-stage.is-hover .pl-canvas {
+  cursor: pointer;
+}
+
+.pl-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pl-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-dim);
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.25s ease, opacity 0.25s ease;
+  will-change: transform;
+}
+
+.pl-label small {
+  display: block;
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+.pl-label.is-active {
+  color: var(--heading);
+}
+
+.pl-label.is-dim {
+  opacity: 0.55;
+}
+
+.pl-legend {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.5rem;
+}
+
+.pl-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pl-legend li[data-sep]::before {
+  content: attr(data-sep);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.pl-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-1);
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.pl-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+.pl-btn[aria-pressed="true"] {
+  border-color: var(--accent-border-strong);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pl-detail {
+  margin: 0;
+  max-width: 62ch;
+  min-height: 4.8em;
+  color: var(--body-text);
+  font-size: 0.92rem;
+}
+
+.pl-detail strong {
+  color: var(--strong-text);
+  font-weight: 600;
+}
+
+/* Promotion ladder inside a job */
+.ladder {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid var(--line);
+}
+
+.ladder li {
+  position: relative;
+  padding: 0 0 1rem 0.25rem;
+}
+
+.ladder li:last-child {
+  padding-bottom: 0;
+}
+
+.ladder li::before {
+  content: "";
+  position: absolute;
+  left: -1.3rem;
+  top: 0.42rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border-strong);
+  background: var(--bg);
+}
+
+.ladder li:first-child::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ladder-role {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--strong-text);
+}
+
+.ladder p {
+  margin: 0.2rem 0 0;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 @media (max-width: 720px) {
   .project {
     grid-template-columns: 1fr;
@@ -952,6 +1130,10 @@ footer p {
     flex: 1 1 100%;
   }
 
+  .pl-stage {
+    height: 470px;
+  }
+
   footer {
     padding-inline: 1.1rem;
   }
@@ -983,6 +1165,7 @@ footer p {
 @media print {
   .atmosphere,
   .top,
+  .pl-stage,
   .skip-link,
   .copy-btn,
   .to-top,
