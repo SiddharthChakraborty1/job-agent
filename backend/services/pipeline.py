@@ -8,19 +8,28 @@ from models.schemas import JobResult, PipelineResponse, UnscoredJobResult, Valid
 from services.batched_search import run_batched_search
 from services.company_tier import classify_company_tiers
 from services.deduplicator import deduplicate
+from services.freshness import age_penalty, drop_stale
+from services.location_filter import filter_by_location
 from services.skill_gaps import aggregate_skill_gaps
 
 logger = logging.getLogger(__name__)
 
 
-def sort_validated_jobs(jobs: list[ValidatedJobResult]) -> list[ValidatedJobResult]:
-    """Most recent first; highest score first on the same date. Undated jobs last."""
+def sort_validated_jobs(
+    jobs: list[ValidatedJobResult], today: date | None = None
+) -> list[ValidatedJobResult]:
+    """Rank by fit minus an age penalty; newer first on ties, undated last.
+
+    alignment_score itself is not modified: it stays a pure fit measure. A strong
+    fit posted 10 days ago now ranks below a good fit posted today.
+    """
+    today = today or date.today()
     return sorted(
         jobs,
         key=lambda r: (
+            r.alignment_score - age_penalty(r.posted_date, today),
             r.posted_date is not None,
             r.posted_date or date.min,
-            r.alignment_score,
         ),
         reverse=True,
     )
@@ -65,6 +74,18 @@ async def run_pipeline(
     # Step 3: Deduplicate
     await progress_cb("Deduplicating results...")
     all_jobs = deduplicate(all_jobs)
+
+    # Step 3b: Drop jobs whose extracted country is outside India (unknown is kept)
+    before = len(all_jobs)
+    all_jobs = filter_by_location(all_jobs)
+    if before and not all_jobs:
+        warnings.append("All found jobs were located outside India.")
+
+    # Step 3c: Drop postings older than the freshness limit (undated are kept)
+    before = len(all_jobs)
+    all_jobs = drop_stale(all_jobs, date.today())
+    if before and not all_jobs:
+        warnings.append("All found jobs were older than the freshness limit.")
 
     # Step 4: Label companies by what they are, not a search guess
     await progress_cb("Classifying company tiers...")
